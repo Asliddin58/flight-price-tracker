@@ -12,8 +12,8 @@ def get_connection():
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
     )
+
 def main():
-    add_price_check(1, 'Turkish Airlines', 745.50, '2026-12-20 18:40', 690)
     with get_connection() as conn:
         rows = conn.execute("""
             SELECT r.origin, r.destination, pc.airline, pc.price
@@ -24,6 +24,7 @@ def main():
     for origin, destination, airline, price in rows:
         print(f"{origin} -> {destination} | {airline} | ${price}")
 
+
 def add_price_check(route_id, airline, price, departure_time, duration_minutes):
     with get_connection() as conn:
         conn.execute("""
@@ -32,6 +33,10 @@ def add_price_check(route_id, airline, price, departure_time, duration_minutes):
             (route_id, airline, price, departure_time, duration_minutes),        
         )
 
+def get_routes():
+    with get_connection() as conn:
+        rows = conn.execute("SELECT id, origin, destination, departure_date FROM routes;").fetchall()
+    return rows
 if __name__ == "__main__":
     main()
         
