@@ -40,6 +40,19 @@ def get_routes():
     with get_connection() as conn:
         rows = conn.execute("SELECT id, origin, destination, departure_date FROM routes;").fetchall()
     return rows
+
+
+def get_price_trend():
+    with get_connection() as conn:
+        rows = conn.execute("""
+            SELECT DATE(checked_at) AS day, MIN(price) AS cheapest
+            FROM price_checks
+            GROUP BY DATE(checked_at)
+            ORDER BY day;
+        """).fetchall()
+    return rows
+
+
 if __name__ == "__main__":
     main()
         
