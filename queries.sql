@@ -20,3 +20,10 @@ FROM price_checks
 GROUP BY airline
 ORDER BY average
 LIMIT 1;
+
+-- Cheapest price per day (price trend)
+SELECT DATE(checked_at) AS day, MIN(price) AS cheapest
+FROM price_checks
+GROUP BY DATE(checked_at)
+ORDER BY day;
+

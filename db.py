@@ -1,6 +1,7 @@
 import os
 import psycopg
-from dotenv import load_dotenv 
+from dotenv import load_dotenv
+from datetime import datetime 
 
 load_dotenv() #reads .env file
 
@@ -25,12 +26,14 @@ def main():
         print(f"{origin} -> {destination} | {airline} | ${price}")
 
 
-def add_price_check(route_id, airline, price, departure_time, duration_minutes):
+def add_price_check(route_id, airline, price, departure_time, duration_minutes, checked_at=None):
+    if checked_at is None:
+        checked_at = datetime.now()
     with get_connection() as conn:
         conn.execute("""
-            INSERT INTO price_checks (route_id, airline, price, departure_time, duration_minutes)
-            VALUES (%s, %s, %s, %s, %s)""",
-            (route_id, airline, price, departure_time, duration_minutes),        
+            INSERT INTO price_checks (route_id, airline, price, departure_time, duration_minutes, checked_at)
+            VALUES (%s, %s, %s, %s, %s, %s)""",
+            (route_id, airline, price, departure_time, duration_minutes, checked_at),        
         )
 
 def get_routes():
